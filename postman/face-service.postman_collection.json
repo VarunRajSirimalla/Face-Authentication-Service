@@ -1,0 +1,24 @@
+{
+  "info": { "name": "Face Service v1", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8000" },
+    { "key": "apiKey", "value": "change-me-long-random-key" }
+  ],
+  "item": [
+    { "name": "Health", "request": { "method": "GET", "url": "{{baseUrl}}/health" } },
+    { "name": "Enroll", "request": { "method": "POST", "header": [{ "key": "X-API-Key", "value": "{{apiKey}}" }],
+        "body": { "mode": "formdata", "formdata": [
+          { "key": "employee_id", "value": "E1001", "type": "text" },
+          { "key": "images", "type": "file" }, { "key": "images", "type": "file" }, { "key": "images", "type": "file" } ] },
+        "url": "{{baseUrl}}/v1/faces/enroll" } },
+    { "name": "Verify (1:1)", "request": { "method": "POST", "header": [{ "key": "X-API-Key", "value": "{{apiKey}}" }],
+        "body": { "mode": "formdata", "formdata": [
+          { "key": "employee_id", "value": "E1001", "type": "text" }, { "key": "image", "type": "file" } ] },
+        "url": "{{baseUrl}}/v1/faces/verify" } },
+    { "name": "Identify (1:N)", "request": { "method": "POST", "header": [{ "key": "X-API-Key", "value": "{{apiKey}}" }],
+        "body": { "mode": "formdata", "formdata": [{ "key": "image", "type": "file" }] },
+        "url": "{{baseUrl}}/v1/faces/identify" } },
+    { "name": "Status", "request": { "method": "GET", "header": [{ "key": "X-API-Key", "value": "{{apiKey}}" }], "url": "{{baseUrl}}/v1/faces/E1001" } },
+    { "name": "Delete", "request": { "method": "DELETE", "header": [{ "key": "X-API-Key", "value": "{{apiKey}}" }], "url": "{{baseUrl}}/v1/faces/E1001" } }
+  ]
+}

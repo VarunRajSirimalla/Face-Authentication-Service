@@ -1,0 +1,29 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: face
+      POSTGRES_PASSWORD: face
+      POSTGRES_DB: face
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U face"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  face-service:
+    build: .
+    env_file: .env
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"          # remove in production; expose only on the private network
+    volumes:
+      - ./models:/models     # InsightFace weights download here on first start
+    restart: unless-stopped
+
+volumes:
+  pgdata:
